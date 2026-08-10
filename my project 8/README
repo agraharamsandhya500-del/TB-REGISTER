@@ -1,0 +1,85 @@
+# 8×8 Register File using Verilog HDL
+
+## Project Overview
+
+A Register File is a collection of registers used to temporarily store data inside a processor. This project implements an **8×8 Register File**, which contains:
+
+- 8 Registers
+- Each register stores 8 bits of data
+- One write port
+- Two independent read ports
+- Synchronous write operation
+- Asynchronous read operation
+
+---
+
+## Features
+
+- 8 registers (R0–R7)
+- 8-bit data width
+- Write Enable (WE)
+- One write address
+- Two read addresses
+- Two read data outputs
+- Reset support
+
+---
+
+## Inputs
+
+| Signal | Width | Description |
+|---------|-------|-------------|
+| clk | 1 | Clock |
+| reset | 1 | Reset |
+| we | 1 | Write Enable |
+| wr_addr | 3 | Write Address |
+| rd_addr1 | 3 | Read Address 1 |
+| rd_addr2 | 3 | Read Address 2 |
+| wr_data | 8 | Write Data |
+
+---
+
+## Outputs
+
+| Signal | Width | Description |
+|---------|-------|-------------|
+| rd_data1 | 8 | Read Data Port 1 |
+| rd_data2 | 8 | Read Data Port 2 |
+
+---
+
+## Working
+
+- On every positive edge of the clock:
+  - If reset = 1, all registers become 0.
+  - Else if WE = 1, data is written into the selected register.
+- Read operations are asynchronous.
+
+---
+
+## Software Required
+
+- Icarus Verilog
+- GTKWave
+- ModelSim
+- Vivado
+
+---
+
+## Compilation
+
+iverilog -o rf register_file.v tb_register_file.v
+
+## Simulation
+
+vvp rf
+
+## Waveform
+
+gtkwave register_file.vcd
+
+---
+
+## Expected Result
+
+The Register File correctly stores data into the selected register and reads data simultaneously from two independent read ports.
